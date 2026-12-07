@@ -26,6 +26,14 @@ QUAD_ABI double __trunctfdf2(fp_t) __asm__("\01__trunctfdf2");
 QUAD_ABI float __trunctfsf2(fp_t) __asm__("\01__trunctfsf2");
 QUAD_ABI _Float16 __trunctfhf2(fp_t) __asm__("\01__trunctfhf2");
 QUAD_ABI __bf16 __trunctfbf2(fp_t) __asm__("\01__trunctfbf2");
+// Only the quad-to-integer conversions need vectorcall: integer-to-quad
+// already returns in XMM0, and Win64 passes 128-bit integer inputs indirectly.
+QUAD_ABI si_int __fixtfsi(fp_t) __asm__("\01__fixtfsi");
+QUAD_ABI di_int __fixtfdi(fp_t) __asm__("\01__fixtfdi");
+QUAD_ABI ti_int __fixtfti(fp_t) __asm__("\01__fixtfti");
+QUAD_ABI su_int __fixunstfsi(fp_t) __asm__("\01__fixunstfsi");
+QUAD_ABI du_int __fixunstfdi(fp_t) __asm__("\01__fixunstfdi");
+QUAD_ABI tu_int __fixunstfti(fp_t) __asm__("\01__fixunstfti");
 #undef QUAD_ABI
 
 #endif

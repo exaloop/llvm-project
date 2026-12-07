@@ -150,6 +150,21 @@ define float @ui128_to_float(ptr nocapture readonly %0) nounwind strictfp {
   ret float %3
 }
 
+define fp128 @ui128_to_quad(ptr nocapture readonly %p) nounwind strictfp {
+; WIN64-LABEL: ui128_to_quad:
+; WIN64:       # %bb.0:
+; WIN64-NEXT:    subq $56, %rsp
+; WIN64-NEXT:    movaps (%rcx), %xmm0
+; WIN64-NEXT:    movaps %xmm0, {{[0-9]+}}(%rsp)
+; WIN64-NEXT:    leaq {{[0-9]+}}(%rsp), %rcx
+; WIN64-NEXT:    callq __floatuntitf
+; WIN64-NEXT:    addq $56, %rsp
+; WIN64-NEXT:    retq
+  %i = load i128, ptr %p, align 16
+  %q = call fp128 @llvm.experimental.constrained.uitofp.f128.i128(i128 %i, metadata !"round.dynamic", metadata !"fpexcept.strict")
+  ret fp128 %q
+}
+
 define void @i128_to_longdouble(ptr noalias nocapture sret(x86_fp80) align 16 %agg.result, ptr nocapture readonly %0) nounwind strictfp {
 ; WIN64-LABEL: i128_to_longdouble:
 ; WIN64:       # %bb.0:
@@ -208,5 +223,6 @@ declare double @llvm.experimental.constrained.sitofp.f64.i128(i128, metadata, me
 declare double @llvm.experimental.constrained.uitofp.f64.i128(i128, metadata, metadata)
 declare float @llvm.experimental.constrained.sitofp.f32.i128(i128, metadata, metadata)
 declare float @llvm.experimental.constrained.uitofp.f32.i128(i128, metadata, metadata)
+declare fp128 @llvm.experimental.constrained.uitofp.f128.i128(i128, metadata, metadata)
 declare x86_fp80 @llvm.experimental.constrained.sitofp.f80.i128(i128, metadata, metadata)
 declare x86_fp80 @llvm.experimental.constrained.uitofp.f80.i128(i128, metadata, metadata)

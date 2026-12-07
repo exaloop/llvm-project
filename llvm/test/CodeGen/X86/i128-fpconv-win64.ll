@@ -148,6 +148,21 @@ define float @ui128_to_float(ptr nocapture readonly %0) nounwind {
   ret float %3
 }
 
+define fp128 @ui128_to_quad(ptr nocapture readonly %p) nounwind {
+; WIN64-LABEL: ui128_to_quad:
+; WIN64:       # %bb.0:
+; WIN64-NEXT:    subq $56, %rsp
+; WIN64-NEXT:    movaps (%rcx), %xmm0
+; WIN64-NEXT:    movaps %xmm0, {{[0-9]+}}(%rsp)
+; WIN64-NEXT:    leaq {{[0-9]+}}(%rsp), %rcx
+; WIN64-NEXT:    callq __floatuntitf
+; WIN64-NEXT:    addq $56, %rsp
+; WIN64-NEXT:    retq
+  %i = load i128, ptr %p, align 16
+  %q = uitofp i128 %i to fp128
+  ret fp128 %q
+}
+
 define void @i128_to_longdouble(ptr noalias nocapture sret(x86_fp80) align 16 %agg.result, ptr nocapture readonly %0) nounwind {
 ; WIN64-LABEL: i128_to_longdouble:
 ; WIN64:       # %bb.0:

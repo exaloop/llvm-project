@@ -405,6 +405,8 @@ if(MSVC AND CMAKE_C_COMPILER_ID MATCHES "Clang" AND
   set(WINDOWS_TF_SOURCES
     addtf3.c subtf3.c multf3.c divtf3.c comparetf2.c
     extenddftf2.c extendhftf2.c extendsftf2.c
+    fixtfsi.c fixtfdi.c fixtfti.c fixunstfsi.c fixunstfdi.c fixunstfti.c
+    floatsitf.c floatditf.c floattitf.c floatunsitf.c floatunditf.c floatuntitf.c
     trunctfdf2.c trunctfhf2.c trunctfsf2.c)
   list(APPEND x86_64_SOURCES ${WINDOWS_TF_SOURCES} fp_mode.c)
   set_source_files_properties(${WINDOWS_TF_SOURCES} trunctfbf2.c
