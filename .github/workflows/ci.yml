@@ -23,7 +23,7 @@ jobs:
             arch: darwin-x86_64
           - os: macos-15
             arch: darwin-arm64
-          - os: windows-latest
+          - os: windows-2022
             arch: windows-x86_64
             msvc_arch: amd64
             archive_extension: zip
